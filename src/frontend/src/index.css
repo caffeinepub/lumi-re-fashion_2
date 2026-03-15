@@ -1,0 +1,136 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Lumière Design Tokens — Soft Pink × Beige × Black */
+    --background: 98.5 0.005 60;
+    --foreground: 18 0.01 60;
+
+    --card: 98 0.008 60;
+    --card-foreground: 18 0.01 60;
+
+    --popover: 99 0.005 60;
+    --popover-foreground: 18 0.01 60;
+
+    /* primary: soft rose pink */
+    --primary: 75 0.08 10;
+    --primary-foreground: 99 0.005 60;
+
+    /* secondary: warm beige */
+    --secondary: 93 0.025 75;
+    --secondary-foreground: 25 0.015 60;
+
+    --muted: 95 0.012 70;
+    --muted-foreground: 52 0.025 60;
+
+    /* accent: dusty rose */
+    --accent: 82 0.07 15;
+    --accent-foreground: 18 0.01 60;
+
+    --destructive: 55 0.18 25;
+    --destructive-foreground: 99 0.005 60;
+
+    --border: 91 0.012 68;
+    --input: 91 0.012 68;
+    --ring: 75 0.08 10;
+
+    --radius: 0.125rem;
+
+    --chart-1: 75 0.08 10;
+    --chart-2: 93 0.025 75;
+    --chart-3: 82 0.07 15;
+    --chart-4: 52 0.02 60;
+    --chart-5: 18 0.01 60;
+
+    --sidebar: 97 0.008 60;
+    --sidebar-foreground: 18 0.01 60;
+    --sidebar-primary: 75 0.08 10;
+    --sidebar-primary-foreground: 99 0.005 60;
+    --sidebar-accent: 82 0.07 15;
+    --sidebar-accent-foreground: 18 0.01 60;
+    --sidebar-border: 90 0.015 70;
+    --sidebar-ring: 75 0.08 10;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "DM Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: 0.01em;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Playfair Display", serif;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Playfair Display", serif;
+  }
+  .font-body {
+    font-family: "DM Sans", sans-serif;
+  }
+
+  /* Product card: slide-up CTA bar */
+  .card-cta-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    transform: translateY(100%);
+    transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .group:hover .card-cta-bar,
+  .group:focus-within .card-cta-bar {
+    transform: translateY(0);
+  }
+
+  .img-zoom-container {
+    overflow: hidden;
+  }
+  .img-zoom {
+    transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .img-zoom-container:hover .img-zoom {
+    transform: scale(1.05);
+  }
+
+  /* Eyebrow rule: thin decorative line before eyebrow text */
+  .eyebrow-rule {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
+  .eyebrow-rule::before,
+  .eyebrow-rule::after {
+    content: "";
+    display: block;
+    width: 2rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.3;
+  }
+
+  /* Section heading utility: large light serif */
+  .section-heading {
+    font-family: "Playfair Display", serif;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+}
